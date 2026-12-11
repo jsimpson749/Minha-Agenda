@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <title>Agenda | Minha Agenda</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #080b12;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      padding: 28px 20px;
+    }
+    .app {
+      max-width: 480px;
+      margin: auto;
+    }
+    .logo {
+      color: #48a5ff;
+      font-size: 25px;
+      font-weight: bold;
+      margin-bottom: 35px;
+    }
+    .greeting {
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: #8993a5;
+      margin-bottom: 30px;
+    }
+    .summary {
+      background: #111827;
+      border: 1px solid #24344b;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 25px;
+    }
+    .summary h3 {
+      color: #48a5ff;
+      margin-bottom: 18px;
+    }
+    .numbers {
+      display: flex;
+      justify-content: space-between;
+    }
+    .number {
+      font-size: 29px;
+      font-weight: bold;
+    }
+    .description {
+      color: #8993a5;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+    .section-title {
+      margin: 28px 0 15px;
+      font-size: 18px;
+    }
+    .action {
+      display: block;
+      width: 100%;
+      padding: 19px;
+      margin-bottom: 12px;
+      border: 1px solid #24344b;
+      border-radius: 15px;
+      background: #111827;
+      color: white;
+      text-align: left;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .action span {
+      color: #48a5ff;
+      margin-right: 12px;
+      font-size: 20px;
+    }
+    .action.primary {
+      background: #1479d4;
+      border: none;
+      font-weight: bold;
+    }
+    .action.primary span {
+      color: white;
+    }
+    .painel {
+      background: #111827;
+      border: 1px solid #24344b;
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 22px;
+    }
+    .painel h2 {
+      color: #60a5fa;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+    .card {
+      background: #1b2436;
+      border: 1px solid #24344b;
+      padding: 15px;
+      margin: 12px 0;
+      border-radius: 12px;
+    }
+    .card h3 {
+      color: #60a5fa;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .card p {
+      white-space: pre-line;
+      color: #d7dee9;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-top: 8px;
+      font-weight: bold;
+    }
+    .tag.hoje { background: #14532d; color: #4ade80; }
+    .tag.passado { background: #374151; color: #9ca3af; }
+    .tag.futuro { background: #1e3a8a; color: #93c5fd; }
+    .btn {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-azul { background: #2563eb; }
+    .btn-cinza { background: #374151; }
+    .btn-vermelho { background: #f87171; }
+    .btn-largo { display: block; width: 100%; padding: 14px; margin-top: 10px; }
+    .vazio {
+      color: #8993a5;
+      font-size: 14px;
+    }
+    .footer {
+      text-align: center;
+      color: #657187;
+      font-size: 12px;
+      margin-top: 35px;
+    }
+    /* Modal */
+    .modal-fundo {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .modal {
+      background: #111827;
+      color: white;
+      padding: 25px;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 400px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid #2563eb;
+    }
+    .modal h2 {
+      color: #60a5fa;
+      margin-bottom: 18px;
+      font-size: 20px;
+    }
+    .modal label {
+      display: block;
+      font-size: 13px;
+      color: #8993a5;
+      margin-bottom: 4px;
+    }
+    .modal input,
+    .modal select {
+      width: 100%;
+      padding: 12px;
+      margin: 0 0 14px;
+      background: #080b12;
+      border: 1px solid #24344b;
+      border-radius: 10px;
+      color: white;
+      font-size: 15px;
+      font-family: Arial, sans-serif;
+    }
+    .modal input:focus,
+    .modal select:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+    .modal .mensagem {
+      margin-top: 12px;
+      font-size: 14px;
+      min-height: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="logo" id="logo">Dhávyla ✦</div>
+    <h1 class="greeting" id="greeting">Olá!</h1>
+    <p class="subtitle">Vamos organizar seu dia?</p>
+
+    <section class="summary">
+      <h3>Resumo da sua agenda</h3>
+      <div class="numbers">
+        <div>
+          <div class="number" id="agendamentosHoje">0</div>
+          <div class="description">Agendamentos de hoje</div>
+        </div>
+        <div>
+          <div class="number" id="totalAgendamentos">0</div>
+          <div class="description">Total de agendamentos</div>
+        </div>
+        <div>
+          <div class="number" id="totalClientes">0</div>
+          <div class="description">Clientes</div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Acesso rápido</h2>
+
+    <button class="action primary" onclick="novoAgendamento()">
+      <span>+</span> Novo agendamento
+    </button>
+
+    <button class="action" onclick="mostrarAgenda()">
+      <span>▦</span> Minha agenda
+    </button>
+
+    <button class="action" onclick="mostrarClientes()">
+      <span>♟</span> Minhas clientes
+    </button>
+
+    <button class="action" onclick="abrirConfiguracoes()">
+      <span>⚙️</span> Configurações
+    </button>
+
+    <div class="footer">
+      <span id="assinatura">Dhávyla</span> · Sua agenda, do seu jeito.
+    </div>
+
+    <section class="painel" id="agendaVisual" style="display:none;"></section>
+    <section class="painel" id="clientesPainel" style="display:none;"></section>
+  </main>
+
+  <script>
+    /* ================= CONFIGURAÇÕES ================= */
+
+    function pegarConfig() {
+      const padrao = { nome: "Dhávyla", abertura: "07:00", fechamento: "19:00" };
+      const salvo = JSON.parse(localStorage.getItem("configAgenda") || "{}");
+      return Object.assign({}, padrao, salvo);
+    }
+
+    function minutosDe(horaStr) {
+      const partes = String(horaStr).split(":");
+      if (partes.length !== 2) return NaN;
+      return Number(partes[0]) * 60 + Number(partes[1]);
+    }
+
+    /* Gera as opções de horário (07:00 às 22:00, de 30 em 30 min) */
+    function preencherHoras(select, horaSelecionada) {
+      select.innerHTML = "";
+      const adicionados = new Set();
+      for (let m = 7 * 60; m <= 22 * 60; m += 30) {
+        const h = String(Math.floor(m / 60)).padStart(2, "0") + ":" +
+          String(m % 60).padStart(2, "0");
+        adicionados.add(h);
+        const opt = document.createElement("option");
+        opt.value = h;
+        opt.textContent = h;
+        if (horaSelecionada === h) opt.selected = true;
+        select.appendChild(opt);
+      }
+      // Se um agendamento antigo tiver horário fora da lista, mantém ele
+      if (horaSelecionada && !adicionados.has(horaSelecionada)) {
+        const opt = document.createElement("option");
+        opt.value = horaSelecionada;
+        opt.textContent = horaSelecionada + " (outro horário)";
+        opt.selected = true;
+        select.appendChild(opt);
+      }
+    }
+
+    /* Desabilita os horários já ocupados na data escolhida:
+       ocupado por outro agendamento (considerando a duração)
+       ou que já passou (quando a data é hoje) */
+    function filtrarHorasDisponiveis(select, data, duracaoStr, indiceIgnorado) {
+      if (!select || !data) return;
+
+      const duracaoMin = converterDuracao(duracaoStr) || 30;
+      const hoje = dataDeHoje();
+      const agora = new Date();
+      const agoraMin = agora.getHours() * 60 + agora.getMinutes();
+      const lista = pegarAgendamentos();
+
+      Array.from(select.options).forEach(opt => {
+        const inicio = minutosDe(opt.value);
+        if (!Number.isFinite(inicio)) return; // opção especial fora da grade
+
+        let ocupado = false;
+
+        // Já passou (somente quando o dia é hoje)
+        if (data === hoje && inicio <= agoraMin) ocupado = true;
+
+        // Conflita com um agendamento existente nesse dia
+        if (!ocupado) {
+          const fim = inicio + duracaoMin;
+          ocupado = lista.some((agendamento, i) => {
+            if (i === indiceIgnorado || agendamento.data !== data) return false;
+            const inicioExistente = minutosDe(agendamento.hora);
+            const fimExistente = inicioExistente + converterDuracao(agendamento.duracao);
+            return inicio < fimExistente && fim > inicioExistente;
+          });
+        }
+
+        opt.disabled = ocupado;
+        opt.textContent = opt.value + (ocupado ? " — ocupado" : "");
+      });
+
+      // Se o horário selecionado ficou ocupado, volta para o primeiro livre
+      const selecionada = select.options[select.selectedIndex];
+      if (selecionada && selecionada.disabled) {
+        const livre = Array.from(select.options).find(o => !o.disabled);
+        if (livre) select.value = livre.value;
+      }
+    }
+
+    function converterDuracao(valor) {
+      const texto = String(valor).toLowerCase().replace(/\s/g, "");
+      const partes = texto.match(/^(\d+)h(?:(\d+))?$/);
+      if (partes) return Number(partes[1]) * 60 + Number(partes[2] || 0);
+      if (/^\d+$/.test(texto)) return Number(texto);
+      return 0;
+    }
+
+    function formatarData(dataISO) {
+      const dias = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+      const data = new Date(dataISO + "T00:00:00");
+      const dia = String(data.getDate()).padStart(2, "0");
+      const mes = String(data.getMonth() + 1).padStart(2, "0");
+      return dias[data.getDay()] + ", " + dia + "/" + mes + "/" + data.getFullYear();
+    }
+
+    function dataDeHoje() {
+      const hoje = new Date();
+      return hoje.getFullYear() + "-" +
+        String(hoje.getMonth() + 1).padStart(2, "0") + "-" +
+        String(hoje.getDate()).padStart(2, "0");
+    }
+
+    function pegarAgendamentos() {
+      return JSON.parse(localStorage.getItem("agendamentosAgenda") || "[]");
+    }
+
+    function salvarAgendamentos(lista) {
+      localStorage.setItem("agendamentosAgenda", JSON.stringify(lista));
+    }
+
+    /* ================= SAUDAÇÃO E RESUMO ================= */
+
+    function atualizarSaudacao() {
+      const config = pegarConfig();
+      const hora = new Date().getHours();
+      let saudacao = "Boa noite";
+      if (hora >= 5 && hora < 12) saudacao = "Bom dia";
+      else if (hora >= 12 && hora < 18) saudacao = "Boa tarde";
+
+      document.getElementById("greeting").textContent = saudacao + ", " + config.nome + "!";
+      document.getElementById("logo").textContent = config.nome + " ✦";
+      document.getElementById("assinatura").textContent = config.nome;
+    }
+
+    function atualizarResumo() {
+      const lista = pegarAgendamentos();
+      const hoje = dataDeHoje();
+
+      document.getElementById("agendamentosHoje").textContent =
+        lista.filter(item => item.data === hoje).length;
+      document.getElementById("totalAgendamentos").textContent = lista.length;
+
+      const clientesUnicos = new Set(
+        lista.map(item => item.cliente.trim().toLowerCase())
+      );
+      document.getElementById("totalClientes").textContent = clientesUnicos.size;
+    }
+
+    /* ================= NOVO AGENDAMENTO ================= */
+
+    function novoAgendamento() {
+      const fundo = document.createElement("div");
+      fundo.className = "modal-fundo";
+
+      fundo.innerHTML = `
+        <div class="modal">
+          <h2>Novo agendamento</h2>
+
+          <label>Nome da cliente</label>
+          <input id="clienteAgenda" placeholder="Nome da cliente">
+
+          <label>Telefone (opcional)</label>
+          <input id="telefoneAgenda" type="tel" placeholder="Ex: (11) 91234-5678">
+
+          <label>Data</label>
+          <input id="dataAgenda" type="date" onclick="this.showPicker && this.showPicker()">
+
+          <label>Horário</label>
+          <select id="horaAgenda"></select>
+
+          <label>Serviço</label>
+          <input id="servicoAgenda" placeholder="Ex: Manicure">
+
+          <label>Duração</label>
+          <select id="duracaoAgenda">
+            <option value="30min">30 minutos</option>
+            <option value="1h">1 hora</option>
+            <option value="1h30" selected>1 hora e 30 minutos</option>
+            <option value="2h">2 horas</option>
+            <option value="2h30">2 horas e 30 minutos</option>
+            <option value="3h">3 horas</option>
+          </select>
+
+          <button id="salvarAgenda" class="btn btn-azul btn-largo" style="margin-top:4px;">
+            Salvar agendamento
+          </button>
+          <button id="fecharAgenda" class="btn btn-cinza btn-largo">
+            Cancelar
+          </button>
+
+          <p class="mensagem" id="mensagemAgenda"></p>
+        </div>
+      `;
+
+      document.body.appendChild(fundo);
+
+      const seletorData = fundo.querySelector("#dataAgenda");
+      const seletorHora = fundo.querySelector("#horaAgenda");
+      const seletorDuracao = fundo.querySelector("#duracaoAgenda");
+
+      preencherHoras(seletorHora, "");
+
+      const atualizarHoras = () =>
+        filtrarHorasDisponiveis(seletorHora, seletorData.value, seletorDuracao.value, -1);
+      seletorData.addEventListener("change", atualizarHoras);
+      seletorDuracao.addEventListener("change", atualizarHoras);
+      atualizarHoras();
+
+      fundo.querySelector("#fecharAgenda").onclick = () => fundo.remove();
+
+      fundo.querySelector("#salvarAgenda").onclick = () => {
+        const cliente = fundo.querySelector("#clienteAgenda").value.trim();
+        const telefone = fundo.querySelector("#telefoneAgenda").value.trim();
+        const data = fundo.querySelector("#dataAgenda").value;
+        const hora = fundo.querySelector("#horaAgenda").value;
+        const servico = fundo.querySelector("#servicoAgenda").value.trim();
+        const duracao = fundo.querySelector("#duracaoAgenda").value;
+
+        const mensagem = fundo.querySelector("#mensagemAgenda");
+
+        if (!cliente || !data || !hora || !servico) {
+          mensagem.textContent = "Preencha todos os campos obrigatórios.";
+          mensagem.style.color = "#f87171";
+          return;
+        }
+
+        const erro = validarHorario(data, hora, duracao, -1);
+        if (erro) {
+          mensagem.textContent = erro;
+          mensagem.style.color = "#f87171";
+          return;
+        }
+
+        const lista = pegarAgendamentos();
+        lista.push({ cliente, telefone, data, hora, servico, duracao });
+        salvarAgendamentos(lista);
+
+        fundo.remove();
+        atualizarResumo();
+        mostrarAgenda();
+      };
+    }
+
+    /* Validação compartilhada entre cadastro e edição */
+    function validarHorario(data, horaStr, duracaoStr, indiceIgnorado) {
+      const config = pegarConfig();
+      const inicio = minutosDe(horaStr);
+      const duracaoMin = converterDuracao(duracaoStr);
+      const fim = inicio + duracaoMin;
+
+      if (!data || !Number.isFinite(inicio) || duracaoMin <= 0) {
+        return "Data, horário ou duração inválidos.";
+      }
+
+      const abertura = minutosDe(config.abertura);
+      const fechamento = minutosDe(config.fechamento);
+
+      if (inicio < abertura || fim > fechamento) {
+        return "Horário fora do funcionamento (" +
+          config.abertura + " às " + config.fechamento + ").";
+      }
+
+      const diasBloqueados = JSON.parse(
+        localStorage.getItem("diasBloqueados") || "[]"
+      );
+      if (diasBloqueados.includes(data)) {
+        return "Esse dia está bloqueado para agendamentos.";
+      }
+
+      const conflito = pegarAgendamentos().some((agendamento, i) => {
+        if (i === indiceIgnorado || agendamento.data !== data) return false;
+        const inicioExistente = minutosDe(agendamento.hora);
+        const fimExistente = inicioExistente + converterDuracao(agendamento.duracao);
+        return inicio < fimExistente && fim > inicioExistente;
+      });
+      if (conflito) {
+        return "Esse horário já está ocupado!";
+      }
+
+      return null;
+    }
+
+    /* ================= MINHA AGENDA ================= */
+
+    function mostrarAgenda() {
+      document.getElementById("clientesPainel").style.display = "none";
+
+      const painel = document.getElementById("agendaVisual");
+      painel.style.display = "block";
+      painel.innerHTML = "";
+
+      const titulo = document.createElement("h2");
+      titulo.textContent = "Minha agenda";
+      painel.appendChild(titulo);
+
+      const lista = pegarAgendamentos();
+
+      if (lista.length === 0) {
+        const vazio = document.createElement("p");
+        vazio.className = "vazio";
+        vazio.textContent = "Sua agenda ainda está vazia.";
+        painel.appendChild(vazio);
+        return;
+      }
+
+      // Ordenar por data e horário
+      lista.sort((a, b) =>
+        (a.data + a.hora).localeCompare(b.data + b.hora)
+      );
+      salvarAgendamentos(lista);
+
+      const hoje = dataDeHoje();
+
+      lista.forEach((agendamento, indice) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const tituloCard = document.createElement("h3");
+        tituloCard.textContent = agendamento.cliente;
+        card.appendChild(tituloCard);
+
+        let detalhes =
+          formatarData(agendamento.data) +
+          "\nHorário: " + agendamento.hora +
+          " · Duração: " + agendamento.duracao +
+          "\nServiço: " + agendamento.servico;
+        if (agendamento.telefone) {
+          detalhes += "\nTelefone: " + agendamento.telefone;
+        }
+
+        const texto = document.createElement("p");
+        texto.textContent = detalhes;
+        card.appendChild(texto);
+
+        // Situação do agendamento
+        const tag = document.createElement("span");
+        if (agendamento.data === hoje) {
+          tag.textContent = "Hoje";
+          tag.className = "tag hoje";
+        } else if (agendamento.data < hoje) {
+          tag.textContent = "Concluído";
+          tag.className = "tag passado";
+        } else {
+          tag.textContent = "Agendado";
+          tag.className = "tag futuro";
+        }
+        card.appendChild(tag);
+
+        const btnEditar = document.createElement("button");
+        btnEditar.textContent = "Editar";
+        btnEditar.className = "btn btn-azul";
+        btnEditar.style.cssText = "margin-top:12px;margin-right:8px;";
+        btnEditar.onclick = () => editarAgendamento(indice, card);
+        card.appendChild(btnEditar);
+
+        const btnExcluir = document.createElement("button");
+        btnExcluir.textContent = "Cancelar agendamento";
+        btnExcluir.className = "btn btn-vermelho";
+        btnExcluir.style.marginTop = "12px";
+        btnExcluir.onclick = () => {
+          if (confirm("Deseja realmente cancelar este agendamento?")) {
+            const listaAtual = pegarAgendamentos();
+            // Reordenado antes de salvar, a ordem do índice confere
+            listaAtual.splice(indice, 1);
+            salvarAgendamentos(listaAtual);
+            atualizarResumo();
+            mostrarAgenda();
+          }
+        };
+        card.appendChild(btnExcluir);
+
+        painel.appendChild(card);
+      });
+    }
+
+    function editarAgendamento(indice, card) {
+      const lista = pegarAgendamentos();
+      const atual = lista[indice];
+      if (!atual) return;
+
+      // Remove editor antigo, se existir
+      const antigo = document.getElementById("editorAgendamento");
+      if (antigo) antigo.remove();
+
+      const editor = document.createElement("div");
+      editor.id = "editorAgendamento";
+      editor.className = "card";
+      editor.style.borderColor = "#2563eb";
+
+      editor.innerHTML = `
+        <h3>Editar agendamento</h3>
+        <label style="display:block;font-size:12px;color:#8993a5;">Nome da cliente</label>
+        <input class="editar-cliente" type="text" style="width:100%;padding:10px;margin:4px 0 12px;background:#080b12;border:1px solid #24344b;border-radius:8px;color:white;">
+        <label style="display:block;font-size:12px;color:#8993a5;">Telefone (opcional)</label>
+        <input class="editar-telefone" type="tel" style="width:100%;padding:10px;margin:4px 0 12px;background:#080b12;border:1px solid #24344b;border-radius:8px;color:white;">
+        <label style="display:block;font-size:12px;color:#8993a5;">Data</label>
+        <input class="editar-data" type="date" onclick="this.showPicker && this.showPicker()" style="width:100%;padding:10px;margin:4px 0 12px;background:#080b12;border:1px solid #24344b;border-radius:8px;color:white;">
+        <label style="display:block;font-size:12px;color:#8993a5;">Horário</label>
+        <select class="editar-hora" style="width:100%;padding:10px;margin:4px 0 12px;background:#080b12;border:1px solid #24344b;border-radius:8px;color:white;"></select>
+        <label style="display:block;font-size:12px;color:#8993a5;">Serviço</label>
+        <input class="editar-servico" type="text" style="width:100%;padding:10px;margin:4px 0 12px;background:#080b12;border:1px solid #24344b;border-radius:8px;color:white;">
+        <label style="display:block;font-size:12px;color:#8993a5;">Duração</label>
+        <select class="editar-duracao" style="width:100%;padding:10px;margin:4px 0 12px;background:#080b12;border:1px solid #24344b;border-radius:8px;color:white;">
+          <option value="30min">30 minutos</option>
+          <option value="1h">1 hora</option>
+          <option value="1h30">1 hora e 30 minutos</option>
+          <option value="2h">2 horas</option>
+          <option value="2h30">2 horas e 30 minutos</option>
+          <option value="3h">3 horas</option>
+        </select>
+        <button type="button" class="btn btn-azul btn-largo">Salvar alterações</button>
+        <button type="button" class="btn btn-cinza btn-largo">Voltar</button>
+        <p class="mensagem" style="margin-top:10px;font-size:13px;text-align:center;"></p>
+      `;
+
+      editor.querySelector(".editar-cliente").value = atual.cliente || "";
+      editor.querySelector(".editar-telefone").value = atual.telefone || "";
+      editor.querySelector(".editar-data").value = atual.data;
+      preencherHoras(editor.querySelector(".editar-hora"), atual.hora);
+
+      const edtData = editor.querySelector(".editar-data");
+      const edtHora = editor.querySelector(".editar-hora");
+      const edtDuracao = editor.querySelector(".editar-duracao");
+
+      const atualizarHorasEdicao = () =>
+        filtrarHorasDisponiveis(edtHora, edtData.value, edtDuracao.value, indice);
+      edtData.addEventListener("change", atualizarHorasEdicao);
+      edtDuracao.addEventListener("change", atualizarHorasEdicao);
+      atualizarHorasEdicao();
+      editor.querySelector(".editar-servico").value = atual.servico;
+      editor.querySelector(".editar-duracao").value = atual.duracao;
+
+      const mensagem = editor.querySelector(".mensagem");
+
+      editor.querySelector(".btn-cinza").onclick = () => editor.remove();
+
+      editor.querySelector(".btn-azul").onclick = () => {
+        const novoCliente = editor.querySelector(".editar-cliente").value.trim();
+        const novoTelefone = editor.querySelector(".editar-telefone").value.trim();
+        const novaData = editor.querySelector(".editar-data").value;
+        const novaHora = editor.querySelector(".editar-hora").value;
+        const novoServico = editor.querySelector(".editar-servico").value.trim();
+        const novaDuracao = editor.querySelector(".editar-duracao").value;
+
+        if (!novoCliente || !novaData || !novaHora || !novoServico) {
+          mensagem.textContent = "Preencha todos os campos obrigatórios.";
+          mensagem.style.color = "#f87171";
+          return;
+        }
+
+        const erro = validarHorario(novaData, novaHora, novaDuracao, indice);
+        if (erro) {
+          mensagem.textContent = erro;
+          mensagem.style.color = "#f87171";
+          return;
+        }
+
+        const listaAtual = pegarAgendamentos();
+        listaAtual[indice] = {
+          cliente: novoCliente,
+          telefone: novoTelefone,
+          data: novaData,
+          hora: novaHora,
+          servico: novoServico,
+          duracao: novaDuracao
+        };
+        salvarAgendamentos(listaAtual);
+
+        atualizarResumo();
+        mostrarAgenda();
+      };
+
+      card.after(editor);
+    }
+
+    /* ================= MINHAS CLIENTES ================= */
+
+    function mostrarClientes() {
+      document.getElementById("agendaVisual").style.display = "none";
+
+      const painel = document.getElementById("clientesPainel");
+      painel.style.display = "block";
+      painel.innerHTML = "";
+
+      const titulo = document.createElement("h2");
+      titulo.textContent = "Minhas clientes";
+      painel.appendChild(titulo);
+
+      const botaoBloquear = document.createElement("button");
+      botaoBloquear.textContent = "📅 Bloquear / liberar dias";
+      botaoBloquear.className = "btn btn-azul btn-largo";
+      botaoBloquear.style.margin = "0 0 15px";
+      botaoBloquear.onclick = gerenciarDiasBloqueados;
+      painel.appendChild(botaoBloquear);
+
+      const lista = pegarAgendamentos();
+
+      // Agrupar por cliente (ignorando maiúsculas/minúsculas)
+      const mapa = new Map();
+      lista.forEach(agendamento => {
+        const chave = agendamento.cliente.trim().toLowerCase();
+        if (!mapa.has(chave)) mapa.set(chave, []);
+        mapa.get(chave).push(agendamento);
+      });
+
+      const nomes = [...mapa.keys()].sort();
+
+      if (nomes.length === 0) {
+        const vazio = document.createElement("p");
+        vazio.className = "vazio";
+        vazio.textContent = "Nenhuma cliente cadastrada ainda.";
+        painel.appendChild(vazio);
+        return;
+      }
+
+      nomes.forEach(chave => {
+        const atendimentos = mapa.get(chave);
+        const primeiro = atendimentos[0];
+
+        const botao = document.createElement("button");
+        botao.textContent = "👤 " + primeiro.cliente.trim() +
+          " (" + atendimentos.length + ")";
+        botao.style.cssText =
+          "display:block;width:100%;text-align:left;padding:14px;margin:8px 0;background:#1b2436;color:white;border:1px solid #24344b;border-radius:10px;cursor:pointer;";
+        botao.onclick = () => mostrarHistorico(chave, painel);
+        painel.appendChild(botao);
+      });
+
+      const historico = document.createElement("div");
+      historico.id = "historicoCliente";
+      painel.appendChild(historico);
+    }
+
+    function mostrarHistorico(chave, painel) {
+      let historico = document.getElementById("historicoCliente");
+
+      if (!historico) {
+        historico = document.createElement("div");
+        historico.id = "historicoCliente";
+        painel.appendChild(historico);
+      }
+
+      historico.innerHTML = "";
+
+      const lista = pegarAgendamentos();
+      const atendimentos = lista
+        .filter(a => a.cliente.trim().toLowerCase() === chave)
+        .sort((a, b) => (b.data + b.hora).localeCompare(a.data + a.hora));
+
+      const titulo = document.createElement("h3");
+      titulo.textContent = "Histórico de " + atendimentos[0].cliente.trim();
+      titulo.style.cssText = "color:#60a5fa;font-size:17px;margin:15px 0 10px;";
+      historico.appendChild(titulo);
+
+      const hoje = dataDeHoje();
+
+      atendimentos.forEach(agendamento => {
+        const registro = document.createElement("p");
+        registro.style.cssText =
+          "background:#1b2436;padding:12px;border-radius:8px;margin:8px 0;font-size:14px;line-height:1.5;";
+
+        const situacao = agendamento.data < hoje ? "✅" :
+          agendamento.data === hoje ? "⏰ Hoje" : "🗓";
+
+        registro.textContent =
+          situacao + " " + formatarData(agendamento.data) +
+          "\nHorário: " + agendamento.hora +
+          " · Duração: " + agendamento.duracao +
+          "\nServiço: " + agendamento.servico;
+
+        historico.appendChild(registro);
+      });
+    }
+
+    /* ================= DIAS BLOQUEADOS ================= */
+
+    function gerenciarDiasBloqueados() {
+      const fundo = document.createElement("div");
+      fundo.className = "modal-fundo";
+
+      fundo.innerHTML = `
+        <div class="modal">
+          <h2>Dias bloqueados</h2>
+
+          <label>Escolha a data para bloquear</label>
+          <input id="dataBloqueio" type="date">
+
+          <button id="confirmarBloqueio" class="btn btn-azul btn-largo" style="margin-top:4px;">
+            Bloquear dia
+          </button>
+
+          <h3 style="color:#60a5fa;font-size:16px;margin:20px 0 10px;">Dias bloqueados</h3>
+          <div id="listaBloqueados"></div>
+
+          <button id="fecharBloqueio" class="btn btn-cinza btn-largo">Fechar</button>
+          <p class="mensagem" id="mensagemBloqueio"></p>
+        </div>
+      `;
+
+      document.body.appendChild(fundo);
+
+      const mensagem = fundo.querySelector("#mensagemBloqueio");
+
+      function renderLista() {
+        const container = fundo.querySelector("#listaBloqueados");
+        const dias = JSON.parse(
+          localStorage.getItem("diasBloqueados") || "[]"
+        ).sort();
+
+        container.innerHTML = "";
+
+        if (dias.length === 0) {
+          const vazio = document.createElement("p");
+          vazio.className = "vazio";
+          vazio.textContent = "Nenhum dia bloqueado.";
+          container.appendChild(vazio);
+          return;
+        }
+
+        dias.forEach(dia => {
+          const linha = document.createElement("div");
+          linha.style.cssText =
+            "display:flex;justify-content:space-between;align-items:center;background:#1b2436;padding:10px 14px;border-radius:8px;margin:6px 0;font-size:14px;";
+
+          const texto = document.createElement("span");
+          texto.textContent = formatarData(dia);
+
+          const btnLiberar = document.createElement("button");
+          btnLiberar.textContent = "Liberar";
+          btnLiberar.className = "btn btn-vermelho";
+          btnLiberar.style.padding = "6px 12px";
+          btnLiberar.onclick = () => {
+            const atual = JSON.parse(
+              localStorage.getItem("diasBloqueados") || "[]"
+            ).filter(d => d !== dia);
+            localStorage.setItem("diasBloqueados", JSON.stringify(atual));
+            renderLista();
+          };
+
+          linha.appendChild(texto);
+          linha.appendChild(btnLiberar);
+          container.appendChild(linha);
+        });
+      }
+
+      renderLista();
+
+      fundo.querySelector("#fecharBloqueio").onclick = () => fundo.remove();
+
+      fundo.querySelector("#confirmarBloqueio").onclick = () => {
+        const data = fundo.querySelector("#dataBloqueio").value;
+
+        if (!data) {
+          mensagem.textContent = "Escolha uma data.";
+          mensagem.style.color = "#f87171";
+          return;
+        }
+
+        const dias = JSON.parse(
+          localStorage.getItem("diasBloqueados") || "[]"
+        );
+
+        if (dias.includes(data)) {
+          mensagem.textContent = "Esse dia já está bloqueado!";
+          mensagem.style.color = "#f87171";
+          return;
+        }
+
+        dias.push(data);
+        localStorage.setItem("diasBloqueados", JSON.stringify(dias));
+
+        mensagem.textContent = "Dia bloqueado com sucesso!";
+        mensagem.style.color = "#4ade80";
+        renderLista();
+      };
+    }
+
+    /* ================= CONFIGURAÇÕES ================= */
+
+    function abrirConfiguracoes() {
+      const config = pegarConfig();
+
+      const fundo = document.createElement("div");
+      fundo.className = "modal-fundo";
+
+      fundo.innerHTML = `
+        <div class="modal">
+          <h2>Configurações</h2>
+
+          <label>Seu nome (aparece na saudação)</label>
+          <input id="configNome" value="${config.nome.replace(/"/g, "&quot;")}">
+
+          <label>Abertura do expediente</label>
+          <input id="configAbertura" type="time" onclick="this.showPicker && this.showPicker()" value="${config.abertura}">
+
+          <label>Fechamento do expediente</label>
+          <input id="configFechamento" type="time" onclick="this.showPicker && this.showPicker()" value="${config.fechamento}">
+
+          <p style="font-size:12px;color:#8993a5;margin-bottom:6px;">
+            Novos agendamentos só serão aceitos entre a abertura e o fechamento.
+          </p>
+
+          <button id="salvarConfig" class="btn btn-azul btn-largo" style="margin-top:4px;">
+            Salvar configurações
+          </button>
+          <button id="limparDados" class="btn btn-vermelho btn-largo">
+            Apagar todos os dados
+          </button>
+          <button id="fecharConfig" class="btn btn-cinza btn-largo">Fechar</button>
+
+          <p class="mensagem" id="mensagemConfig"></p>
+        </div>
+      `;
+
+      document.body.appendChild(fundo);
+
+      const mensagem = fundo.querySelector("#mensagemConfig");
+
+      fundo.querySelector("#fecharConfig").onclick = () => fundo.remove();
+
+      fundo.querySelector("#salvarConfig").onclick = () => {
+        const nome = fundo.querySelector("#configNome").value.trim() || "Dhávyla";
+        const abertura = fundo.querySelector("#configAbertura").value || "07:00";
+        const fechamento = fundo.querySelector("#configFechamento").value || "19:00";
+
+        if (minutosDe(abertura) >= minutosDe(fechamento)) {
+          mensagem.textContent = "A abertura deve ser antes do fechamento.";
+          mensagem.style.color = "#f87171";
+          return;
+        }
+
+        localStorage.setItem("configAgenda", JSON.stringify({ nome, abertura, fechamento }));
+
+        atualizarSaudacao();
+
+        mensagem.textContent = "Configurações salvas!";
+        mensagem.style.color = "#4ade80";
+      };
+
+      fundo.querySelector("#limparDados").onclick = () => {
+        if (confirm("Isso vai apagar TODOS os agendamentos e dias bloqueados. Tem certeza?")) {
+          localStorage.removeItem("agendamentosAgenda");
+          localStorage.removeItem("diasBloqueados");
+          fundo.remove();
+          atualizarResumo();
+          mostrarAgenda();
+        }
+      };
+    }
+
+    /* ================= INICIALIZAÇÃO ================= */
+
+    atualizarSaudacao();
+    atualizarResumo();
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
